@@ -126,7 +126,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:2rem var(--pad);dis
     <a href="#about"><i class="fa-solid fa-user-gear"></i> About</a>
     <a href="#projects"><i class="fa-solid fa-code-branch"></i> Work</a>
     <a href="#contact"><i class="fa-solid fa-satellite-dish"></i> Contact</a>
-    <a href="chandra_sekhar_thapa_resume.pdf" target="_blank" class="nav-resume"><i class="fa-solid fa-file-pdf"></i> Resume</a>
+    <a href="https://drive.google.com/file/d/1dFGXO3BaItBS-BNvnBf4Tpq936sKkCWI/view" target="_blank" class="nav-resume"><i class="fa-solid fa-file-pdf"></i> Resume</a>
   </div>
 </nav>
 
@@ -139,7 +139,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:2rem var(--pad);dis
   </h1>
   <p class="hero-desc reveal">I build <b>production-grade</b> intelligent systems. Specializing in high-fidelity machine learning, scalable backend architecture, and <b>deterministic</b> engineering.</p>
   <div class="hero-cta reveal">
-    <a href="chandra_sekhar_thapa_resume.pdf" target="_blank" class="btn-primary">Download Resume <i class="fa-solid fa-download"></i></a>
+    <a href="https://drive.google.com/file/d/1dFGXO3BaItBS-BNvnBf4Tpq936sKkCWI/view" target="_blank" class="btn-primary">Download Resume <i class="fa-solid fa-download"></i></a>
     <a href="#projects" class="btn-minimal">View Technical Archive</a>
   </div>
 </section>
@@ -189,20 +189,21 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:2rem var(--pad);dis
   <span class="sec-num">03 // CONTACT</span>
   <h2 class="sec-title">GET IN TOUCH</h2>
   <div class="contact-grid reveal">
-    <form onsubmit="handleForm(event)">
+    <form id="contact-form">
       <div class="form-group">
-        <input type="text" class="form-input" placeholder=" " required>
+        <input type="text" name="name" class="form-input" placeholder=" " required>
         <label class="form-label">Name</label>
       </div>
       <div class="form-group">
-        <input type="email" class="form-input" placeholder=" " required>
+        <input type="email" name="email" class="form-input" placeholder=" " required>
         <label class="form-label">Email</label>
       </div>
       <div class="form-group">
-        <textarea class="form-input" style="height:100px;" placeholder=" " required></textarea>
+        <textarea name="message" class="form-input" style="height:100px;" placeholder=" " required></textarea>
         <label class="form-label">Message</label>
       </div>
-      <button type="submit" class="contact-btn-main">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      <button type="submit" id="submit-btn" class="contact-btn-main">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      <p id="form-status" style="margin-top:1rem;font-size:0.75rem;letter-spacing:0.1em;display:none;"></p>
     </form>
 
     <div class="contact-links-stack">
@@ -258,16 +259,38 @@ const obs=new IntersectionObserver(entries=>{
 },{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-function handleForm(e){
+document.getElementById('contact-form').addEventListener('submit', async function(e){
   e.preventDefault();
-  const btn = e.target.querySelector('button');
+  const btn = document.getElementById('submit-btn');
+  const status = document.getElementById('form-status');
+  const data = new FormData(this);
   btn.innerHTML = 'SENDING... <i class="fa-solid fa-spinner fa-spin"></i>';
-  setTimeout(()=>{
-    alert("Connection Established.");
-    btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
-    e.target.reset();
-  },1500);
-}
+  btn.disabled = true;
+  status.style.display = 'none';
+  try {
+    const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+    if(res.ok){
+      status.style.color = '#4caf50';
+      status.textContent = 'MESSAGE SENT. I\'LL BE IN TOUCH SOON.';
+      status.style.display = 'block';
+      this.reset();
+    } else {
+      status.style.color = '#E53935';
+      status.textContent = 'SOMETHING WENT WRONG. TRY EMAILING DIRECTLY.';
+      status.style.display = 'block';
+    }
+  } catch(err){
+    status.style.color = '#E53935';
+    status.textContent = 'NETWORK ERROR. PLEASE TRY AGAIN.';
+    status.style.display = 'block';
+  }
+  btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
+  btn.disabled = false;
+});
 
 /* ---- INTERACTIVE BG (Swarm Particles) ---- */
 (function(){
