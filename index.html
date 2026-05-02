@@ -203,7 +203,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:2rem var(--pad);dis
         <label class="form-label">Message</label>
       </div>
       <button type="submit" id="submit-btn" class="contact-btn-main">Send Message <i class="fa-solid fa-paper-plane"></i></button>
-      <p id="form-status" style="margin-top:1rem;font-size:0.75rem;letter-spacing:0.1em;display:none;"></p>
+      <p id="form-status" style="margin-top:1rem;font-size:0.75rem;letter-spacing:0.1em;font-weight:700;display:none;"></p>
     </form>
 
     <div class="contact-links-stack">
@@ -259,37 +259,34 @@ const obs=new IntersectionObserver(entries=>{
 },{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-document.getElementById('contact-form').addEventListener('submit', async function(e){
+document.getElementById('contact-form').addEventListener('submit',async function(e){
   e.preventDefault();
-  const btn = document.getElementById('submit-btn');
-  const status = document.getElementById('form-status');
-  const data = new FormData(this);
-  btn.innerHTML = 'SENDING... <i class="fa-solid fa-spinner fa-spin"></i>';
-  btn.disabled = true;
-  status.style.display = 'none';
-  try {
-    const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
+  const btn=document.getElementById('submit-btn');
+  const status=document.getElementById('form-status');
+  btn.innerHTML='SENDING... <i class="fa-solid fa-spinner fa-spin"></i>';
+  btn.disabled=true;
+  status.style.display='none';
+  try{
+    const res=await fetch('https://formspree.io/f/xbdwdryk',{
+      method:'POST',
+      body:new FormData(this),
+      headers:{'Accept':'application/json'}
     });
     if(res.ok){
-      status.style.color = '#4caf50';
-      status.textContent = 'MESSAGE SENT. I\'LL BE IN TOUCH SOON.';
-      status.style.display = 'block';
+      status.style.color='#4caf50';
+      status.textContent='MESSAGE SENT. I\'LL BE IN TOUCH SOON.';
       this.reset();
-    } else {
-      status.style.color = '#E53935';
-      status.textContent = 'SOMETHING WENT WRONG. TRY EMAILING DIRECTLY.';
-      status.style.display = 'block';
+    }else{
+      status.style.color='#E53935';
+      status.textContent='SOMETHING WENT WRONG. EMAIL ME DIRECTLY.';
     }
-  } catch(err){
-    status.style.color = '#E53935';
-    status.textContent = 'NETWORK ERROR. PLEASE TRY AGAIN.';
-    status.style.display = 'block';
+  }catch{
+    status.style.color='#E53935';
+    status.textContent='NETWORK ERROR. PLEASE TRY AGAIN.';
   }
-  btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
-  btn.disabled = false;
+  status.style.display='block';
+  btn.innerHTML='Send Message <i class="fa-solid fa-paper-plane"></i>';
+  btn.disabled=false;
 });
 
 /* ---- INTERACTIVE BG (Swarm Particles) ---- */
