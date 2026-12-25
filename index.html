@@ -162,7 +162,9 @@
     #toolforge-scene { background: radial-gradient(ellipse at 62% 44%, rgba(255,104,71,.19), transparent 35%), #101416; }
     #skymind-scene { background: radial-gradient(ellipse at 59% 46%, rgba(124,172,196,.2), transparent 38%), #0d151a; }
     .case-visual .scene-fallback { position: absolute; z-index: 0; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.12); font: clamp(40px,9vw,110px) var(--mono); letter-spacing: -.12em; }
-    .case-visual canvas { position: relative; z-index: 0; }
+    .case-visual canvas { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; }
+    .case-visual .scene-fallback { position: absolute; z-index: 0; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.11); font: clamp(45px,10vw,120px) var(--mono); letter-spacing: -.12em; }
+    .case-visual.webgl-ready .scene-fallback { opacity: 0; transition: opacity .5s ease; }
     @media (max-width: 950px) {
       .case-body { grid-template-columns: minmax(180px,.7fr) minmax(0,1.3fr); gap: 36px; }
       .case-visual { height: 58vw; min-height: 390px; }
@@ -211,8 +213,6 @@
       .hero-layout { grid-template-columns: 1fr  .8fr; gap: 25px; }
       .hero-visual { min-height: 380px; }
       .about-grid, .experience-list, .proof-strip, .education-list { margin-left: 0; padding-left: 0; }
-      .project-info { padding: 30px 25px; }
-      .project-card { min-height: 420px; }
       .project-results { gap: 12px; }
       .skills-layout { grid-template-columns: 150px 1fr; }
     }
@@ -245,13 +245,6 @@
       .proof-item:nth-child(3) { border-top: 1px solid #d2d0c8; }
       .proof-item:nth-child(4) { border-top: 1px solid #d2d0c8; padding-left: 18px; }
       .experience-row { grid-template-columns: 1fr; gap: 8px; }
-      .project-list { gap: 28px; }
-      .project-card { grid-template-columns: 1fr; }
-      .project-card:nth-child(even) .project-art { order: 0; }
-      .project-art { min-height: 310px; }
-      .project-info { padding: 28px 22px 27px; }
-      .project-info h3 { font-size: 43px; }
-      .project-results { gap: 16px; }
       .skills-layout { grid-template-columns: 1fr; gap: 15px; }
       .skills-aside { max-width: 360px; }
       .skill-line { grid-template-columns: 1fr; gap: 7px; }
@@ -293,17 +286,6 @@
     .hero-caption span:last-child { color: rgba(197,243,108,.52); }
     .project-art { perspective: 1000px; }
     .project-art::before { content: ""; position: absolute; z-index: 2; inset: -30% -60%; opacity: 0; transform: translateX(-55%) rotate(18deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.09), transparent); transition: opacity .4s; pointer-events: none; }
-    .project-card:hover .project-art::before { opacity: 1; animation: artSweep 1.3s ease both; }
-    .project-card:hover .project-art svg { transform: scale(1.025); }
-    .project-art svg { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-    .tool-visual svg path, .flight-visual svg path { stroke-dasharray: 9 12; animation: routeDrift 18s linear infinite; }
-    .tool-visual svg circle, .flight-visual svg circle { transform-box: fill-box; transform-origin: center; animation: nodePulse 3.6s ease-in-out infinite; }
-    .flight-visual svg circle:nth-of-type(2) { animation-delay: 1.2s; }
-    .project-card { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease; }
-    .project-card:hover { transform: translateY(-5px); box-shadow: 0 22px 60px rgba(0,0,0,.11); }
-    @keyframes routeDrift { to { stroke-dashoffset: -240; } }
-    @keyframes nodePulse { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
-    @keyframes artSweep { from { transform: translateX(-55%) rotate(18deg); } to { transform: translateX(55%) rotate(18deg); } }
     @media (max-width: 700px) {
       .hero { min-height: max(820px, 100svh); }
       .hero-layout { min-height: calc(100svh - 66px); padding-top: 95px; }
@@ -317,8 +299,6 @@
       .hero-caption span:last-child { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .tool-visual svg path, .flight-visual svg path, .tool-visual svg circle, .flight-visual svg circle { animation: none !important; }
-      .project-card, .project-art svg { transition: none !important; }
     }
   </style>
 </head>
@@ -579,6 +559,7 @@
     updateProgress();
   </script>
 
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
   <script type="module">
     import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
     import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
@@ -599,6 +580,7 @@
 
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.7));
       renderer.setSize(host.clientWidth, host.clientHeight, false);
+      host.classList.add("webgl-ready");
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
