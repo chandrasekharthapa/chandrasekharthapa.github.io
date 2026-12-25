@@ -250,6 +250,51 @@
       [data-reveal] { opacity: 1; transform: none; }
       .marquee-track { animation: none; }
     }
+
+    /* Cinematic scene layer */
+    .hero { min-height: 900px; min-height: max(820px, 100svh); padding-top: 74px; }
+    .hero-layout { display: block; min-height: calc(100svh - 74px); padding-top: clamp(115px, 18vh, 190px); }
+    .hero-layout > div:first-child { position: relative; z-index: 4; max-width: 750px; }
+    .hero-copy { max-width: 555px; }
+    .hero-scene { position: absolute; z-index: 1; inset: 74px 0 12px; overflow: hidden; pointer-events: none; }
+    #hero-canvas { display: block; width: 100%; height: 100%; }
+    .scene-vignette { position: absolute; inset: 0; background:
+      linear-gradient(90deg, #090a0b 0%, rgba(9,10,11,.98) 24%, rgba(9,10,11,.76) 43%, rgba(9,10,11,.10) 72%, rgba(9,10,11,.10) 100%),
+      linear-gradient(0deg, #090a0b 0%, transparent 25%, transparent 75%, rgba(9,10,11,.28) 100%); }
+    .scene-readout { position: absolute; right: max(36px, calc((100vw - var(--width))/2)); bottom: 54px; display: grid; gap: 7px; color: rgba(224,229,226,.45); font: 7px var(--mono); letter-spacing: .15em; text-align: right; }
+    .scene-live { display: flex; align-items: center; justify-content: flex-end; gap: 7px; color: rgba(197,243,108,.8); }
+    .scene-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+    .hero-caption { z-index: 5; }
+    .hero-caption span:last-child { color: rgba(197,243,108,.52); }
+    .project-art { perspective: 1000px; }
+    .project-art::before { content: ""; position: absolute; z-index: 2; inset: -30% -60%; opacity: 0; transform: translateX(-55%) rotate(18deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.09), transparent); transition: opacity .4s; pointer-events: none; }
+    .project-card:hover .project-art::before { opacity: 1; animation: artSweep 1.3s ease both; }
+    .project-card:hover .project-art svg { transform: scale(1.025); }
+    .project-art svg { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .tool-visual svg path, .flight-visual svg path { stroke-dasharray: 9 12; animation: routeDrift 18s linear infinite; }
+    .tool-visual svg circle, .flight-visual svg circle { transform-box: fill-box; transform-origin: center; animation: nodePulse 3.6s ease-in-out infinite; }
+    .flight-visual svg circle:nth-of-type(2) { animation-delay: 1.2s; }
+    .project-card { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease; }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 22px 60px rgba(0,0,0,.11); }
+    @keyframes routeDrift { to { stroke-dashoffset: -240; } }
+    @keyframes nodePulse { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+    @keyframes artSweep { from { transform: translateX(-55%) rotate(18deg); } to { transform: translateX(55%) rotate(18deg); } }
+    @media (max-width: 700px) {
+      .hero { min-height: max(820px, 100svh); }
+      .hero-layout { min-height: calc(100svh - 66px); padding-top: 95px; }
+      .hero-layout > div:first-child { max-width: 100%; }
+      .hero-scene { inset: 66px 0 0; opacity: .72; }
+      .scene-vignette { background:
+        linear-gradient(90deg, rgba(9,10,11,.96) 0%, rgba(9,10,11,.82) 44%, rgba(9,10,11,.35) 100%),
+        linear-gradient(0deg, #090a0b 0%, transparent 42%, rgba(9,10,11,.18) 100%); }
+      .scene-readout { right: 18px; bottom: 62px; font-size: 6px; }
+      .hero-caption { position: absolute; bottom: 23px; }
+      .hero-caption span:last-child { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tool-visual svg path, .flight-visual svg path, .tool-visual svg circle, .flight-visual svg circle { animation: none !important; }
+      .project-card, .project-art svg { transition: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -279,24 +324,10 @@
           </div>
         </div>
 
-        <div class="hero-visual" data-reveal aria-label="Illustration of an AI tool execution workflow">
-          <div class="visual-orbit"><span class="orbit-dot"></span><span class="orbit-dot two"></span></div>
-          <div class="trace-card">
-            <div class="trace-top"><span>TOOLFORGE / EXECUTION TRACE</span><span class="trace-lights"><i></i><i></i><i></i></span></div>
-            <div class="trace-body">
-              <div class="trace-label">VERIFIED TOOL CREATION PIPELINE</div>
-              <div class="trace-flow">
-                <div class="trace-step"><span class="trace-num">01</span><div><strong>Plan & retrieve</strong><small>LANGGRAPH / HYBRID SEARCH</small></div><span class="trace-state">DONE</span></div>
-                <div class="trace-connector"></div>
-                <div class="trace-step"><span class="trace-num">02</span><div><strong>Generate Python tool</strong><small>MODEL / STRUCTURED OUTPUT</small></div><span class="trace-state">DONE</span></div>
-                <div class="trace-connector"></div>
-                <div class="trace-step"><span class="trace-num">03</span><div><strong>Test & repair</strong><small>PYTEST / DIFFERENTIAL CHECKS</small></div><span class="trace-state">PASS</span></div>
-                <div class="trace-connector"></div>
-                <div class="trace-step"><span class="trace-num">04</span><div><strong>Sandbox & reuse</strong><small>DOCKER / VERIFIED STORE</small></div><span class="trace-state">READY</span></div>
-              </div>
-            </div>
-            <div class="trace-foot"><span>EXECUTION MODE: REPRODUCIBLE</span><b>4 STAGES / 1 VERIFIED TOOL</b></div>
-          </div>
+        <div class="hero-scene" aria-hidden="true">
+          <canvas id="hero-canvas"></canvas>
+          <div class="scene-vignette"></div>
+          <div class="scene-readout"><span>FIELD STUDY / 001</span><span>ABSTRACT COMPUTATION</span><span class="scene-live"><i></i> LIVE RENDER</span></div>
         </div>
       </div>
       <div class="wrap hero-caption"><span>PYTHON · FASTAPI · LANGGRAPH · MCP · LLM EVALUATION</span><span>BUILD / TEST / OBSERVE / IMPROVE</span></div>
@@ -563,5 +594,238 @@
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
   </script>
+
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+    import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
+
+    (() => {
+      const canvas = document.getElementById("hero-canvas");
+      const host = document.querySelector(".hero-scene");
+      if (!canvas || !host || !window.WebGLRenderingContext) return;
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+      } catch (error) {
+        console.warn("WebGL unavailable; keeping the static hero fallback.", error);
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.7));
+      renderer.setSize(host.clientWidth, host.clientHeight, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(37, host.clientWidth / host.clientHeight, 0.1, 80);
+      camera.position.set(0, 0, 9.2);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = environment;
+
+      scene.add(new THREE.AmbientLight(0xaebbc2, 0.55));
+      const key = new THREE.DirectionalLight(0xffeee3, 3.6);
+      key.position.set(-3.5, 4.5, 5);
+      scene.add(key);
+      const rim = new THREE.PointLight(0xff6847, 85, 18, 2);
+      rim.position.set(3.5, 1.4, 2.5);
+      scene.add(rim);
+      const cool = new THREE.PointLight(0x8fb8ff, 55, 16, 2);
+      cool.position.set(-2.8, -2.8, 1);
+      scene.add(cool);
+      const back = new THREE.DirectionalLight(0xffffff, 2.2);
+      back.position.set(1, -3, -4);
+      scene.add(back);
+
+      const sculpture = new THREE.Group();
+      scene.add(sculpture);
+      const width = host.clientWidth;
+      const isMobile = width < 700;
+      sculpture.position.set(isMobile ? 0.15 : 1.55, isMobile ? -0.3 : 0, 0);
+      sculpture.scale.setScalar(isMobile ? 0.76 : 1.04);
+
+      const coreMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x9daeb0, metalness: 0.94, roughness: 0.19,
+        clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 1.7
+      });
+      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 3), coreMaterial);
+      sculpture.add(core);
+
+      const innerWire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.075, 2)),
+        new THREE.LineBasicMaterial({ color: 0xff8b6e, transparent: true, opacity: 0.68 })
+      );
+      sculpture.add(innerWire);
+
+      const ringMat = new THREE.MeshPhysicalMaterial({
+        color: 0xc7ceca, metalness: 0.98, roughness: 0.16,
+        clearcoat: 0.9, envMapIntensity: 1.6
+      });
+      const accentMat = new THREE.MeshStandardMaterial({
+        color: 0xff6847, metalness: 0.72, roughness: 0.25,
+        emissive: 0x571b10, emissiveIntensity: 0.6
+      });
+      const loops = [];
+      const ringSpecs = [
+        { radius: 1.72, tube: 0.026, rx: 1.08, ry: 0.32, rz: 0.18 },
+        { radius: 2.05, tube: 0.014, rx: 0.28, ry: 1.12, rz: 0.78 },
+        { radius: 1.48, tube: 0.018, rx: 0.82, ry: 1.02, rz: -0.48 }
+      ];
+      ringSpecs.forEach((spec, index) => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(spec.radius, spec.tube, 12, 260), index === 1 ? accentMat : ringMat);
+        ring.rotation.set(spec.rx, spec.ry, spec.rz);
+        sculpture.add(ring);
+        loops.push({ mesh: ring, speed: (index % 2 ? -1 : 1) * (0.045 + index * 0.018) });
+      });
+
+      const knot = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(1.32, 0.019, 320, 10, 2, 5),
+        new THREE.MeshPhysicalMaterial({ color: 0xe4e0d7, metalness: 0.96, roughness: 0.2, clearcoat: 1, envMapIntensity: 1.7 })
+      );
+      knot.rotation.set(0.7, 0.24, -0.2);
+      sculpture.add(knot);
+
+      const paths = [];
+      const travellers = [];
+      for (let i = 0; i < 3; i++) {
+        const pts = [];
+        const phase = i * Math.PI * 0.66;
+        for (let j = 0; j <= 120; j++) {
+          const t = (j / 120) * Math.PI * 2;
+          const radius = 2.35 + 0.17 * Math.sin(3 * t + phase);
+          pts.push(new THREE.Vector3(
+            Math.cos(t + phase) * radius,
+            Math.sin(t * 1.5 + phase) * 0.72,
+            Math.sin(t + phase) * radius * 0.55
+          ));
+        }
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const tube = new THREE.Mesh(
+          new THREE.TubeGeometry(curve, 240, i === 0 ? 0.008 : 0.005, 5, false),
+          new THREE.MeshBasicMaterial({ color: i === 0 ? 0xff8a6b : 0x9bbbd2, transparent: true, opacity: i === 0 ? 0.66 : 0.3 })
+        );
+        sculpture.add(tube);
+        paths.push(curve);
+        const node = new THREE.Mesh(
+          new THREE.SphereGeometry(i === 0 ? 0.045 : 0.028, 16, 16),
+          new THREE.MeshBasicMaterial({ color: i === 0 ? 0xff6847 : 0xc5f36c })
+        );
+        sculpture.add(node);
+        travellers.push({ mesh: node, curve, offset: i * 0.33, speed: 0.055 + i * 0.012 });
+      }
+
+      const particleCount = isMobile ? 420 : 1150;
+      const particlePositions = new Float32Array(particleCount * 3);
+      const particleColors = new Float32Array(particleCount * 3);
+      const cA = new THREE.Color(0x83939a);
+      const cB = new THREE.Color(0xff8062);
+      for (let i = 0; i < particleCount; i++) {
+        const radius = 2.7 + Math.random() * 2.15;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        particlePositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+        particlePositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+        particlePositions[i * 3 + 2] = radius * Math.cos(phi);
+        const color = Math.random() > 0.91 ? cB : cA;
+        particleColors[i * 3] = color.r;
+        particleColors[i * 3 + 1] = color.g;
+        particleColors[i * 3 + 2] = color.b;
+      }
+      const particleGeometry = new THREE.BufferGeometry();
+      particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+      particleGeometry.setAttribute("color", new THREE.BufferAttribute(particleColors, 3));
+      const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({
+        size: isMobile ? 0.018 : 0.023, vertexColors: true, transparent: true, opacity: 0.78,
+        depthWrite: false, sizeAttenuation: true
+      }));
+      sculpture.add(particles);
+
+      const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+      const onPointer = (event) => {
+        pointer.tx = (event.clientX / window.innerWidth - 0.5) * 0.42;
+        pointer.ty = (event.clientY / window.innerHeight - 0.5) * 0.24;
+      };
+      window.addEventListener("pointermove", onPointer, { passive: true });
+
+      let frame = 0;
+      let raf = 0;
+      let visible = true;
+      let elapsed = 0;
+      const clock = new THREE.Clock();
+      const render = () => {
+        if (!visible) return;
+        const dt = Math.min(clock.getDelta(), 0.04);
+        elapsed += dt;
+        pointer.x += (pointer.tx - pointer.x) * 0.035;
+        pointer.y += (pointer.ty - pointer.y) * 0.035;
+        const scrollFactor = Math.min(window.scrollY / Math.max(host.clientHeight, 1), 1);
+        sculpture.rotation.y = elapsed * 0.075 + pointer.x + scrollFactor * 0.42;
+        sculpture.rotation.x = Math.sin(elapsed * 0.18) * 0.075 + pointer.y + scrollFactor * 0.12;
+        sculpture.rotation.z = Math.sin(elapsed * 0.12) * 0.045;
+        knot.rotation.x += dt * 0.035;
+        knot.rotation.z -= dt * 0.027;
+        loops.forEach(({ mesh, speed }, index) => {
+          mesh.rotation.y += dt * speed;
+          mesh.rotation.x += dt * speed * (index % 2 ? -0.32 : 0.2);
+        });
+        travellers.forEach((item) => {
+          const t = (elapsed * item.speed + item.offset) % 1;
+          item.mesh.position.copy(item.curve.getPointAt(t));
+          const pulse = 0.75 + Math.sin(elapsed * 2.4 + item.offset * 10) * 0.25;
+          item.mesh.scale.setScalar(pulse);
+        });
+        particles.rotation.y = -elapsed * 0.012;
+        particles.rotation.x = Math.sin(elapsed * 0.09) * 0.07;
+        const targetX = pointer.x * 0.45;
+        const targetY = pointer.y * 0.35;
+        camera.position.x += (targetX - camera.position.x) * 0.018;
+        camera.position.y += (targetY - camera.position.y) * 0.018;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+        raf = requestAnimationFrame(render);
+      };
+
+      const resize = () => {
+        const w = host.clientWidth;
+        const h = host.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+        const mobile = w < 700;
+        sculpture.position.x = mobile ? 0.15 : 1.55;
+        sculpture.position.y = mobile ? -0.3 : 0;
+        sculpture.scale.setScalar(mobile ? 0.76 : 1.04);
+      };
+      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(host);
+      document.addEventListener("visibilitychange", () => {
+        visible = !document.hidden;
+        if (visible && !reduceMotion) {
+          clock.getDelta();
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(render);
+        } else {
+          cancelAnimationFrame(raf);
+        }
+      });
+
+      if (reduceMotion) {
+        renderer.render(scene, camera);
+      } else {
+        raf = requestAnimationFrame(render);
+      }
+      window.addEventListener("pagehide", () => {
+        cancelAnimationFrame(raf);
+        resizeObserver.disconnect();
+        window.removeEventListener("pointermove", onPointer);
+        renderer.dispose();
+      }, { once: true });
+    })();
+  </script>
+
 </body>
 </html>
