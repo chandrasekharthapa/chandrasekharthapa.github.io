@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Chandra Sekhar Thapa, an engineer working across Python, applied AI, backend systems and software evaluation.">
+  <meta name="description" content="Portfolio of Chandra Sekhar Thapa — Python and AI engineer building LLM applications, agent workflows, reliable backend systems and evaluation suites.">
   <meta name="theme-color" content="#f8f8f5">
   <title>Chandra Sekhar Thapa — Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,7 +165,7 @@
         <div>
           <div class="eyebrow">ENGINEER · BHUBANESWAR, INDIA</div>
           <h1>The interesting part<br>starts <em>after</em> the demo.</h1>
-          <p class="hero-copy">I'm Chandra Sekhar Thapa. I work across Python engineering, applied AI and backend systems. I enjoy taking a project past the first working version: testing edge cases, understanding failures and making the pieces fit together.</p>
+          <p class="hero-copy">I'm Chandra Sekhar Thapa. I build Python backend systems and applied AI products. My work spans LLM applications, tool-using agents, retrieval, model evaluation and production-minded testing — with an emphasis on understanding failure modes and making systems dependable.</p>
           <div class="hero-links">
             <a href="#projects">Selected work ↓</a>
             <a href="mailto:chandra43sekhar1@gmail.com">Email ↗</a>
@@ -176,7 +176,7 @@
           <span>WHAT I WORK WITH</span>
           Python and FastAPI<br>
           LLM applications and agents<br>
-          Retrieval and evaluation<br>
+          AI evals and benchmark design<br>
           Data systems and web apps
         </aside>
       </div>
@@ -191,8 +191,8 @@
         </div>
         <div class="about-grid">
           <div class="about-copy">
-            <p>My work spans agent development, hybrid retrieval, tool orchestration, model evaluation and Python backend engineering. I am particularly interested in how software behaves beyond the happy path: whether it can be tested, observed and improved when it fails.</p>
-            <p>I completed my <strong>Master of Computer Applications at KIIT in 2026</strong>, following a bachelor's degree in Computer Science. Through contract engagements with <strong>Turing</strong> and <strong>Handshake AI</strong>, I build reproducible benchmark environments, automated pytest verifiers and evaluation workflows for frontier AI systems.</p>
+            <p>My work spans agent development, hybrid retrieval, tool orchestration, AI evals and Python backend engineering. I am particularly interested in how software behaves beyond the happy path: whether it can be tested, observed and improved when it fails.</p>
+            <p>I completed my <strong>Master of Computer Applications at KIIT in 2026</strong>, following a bachelor's degree in Computer Science. Through contract engagements with <strong>Turing</strong> and <strong>Handshake AI</strong>, I design reproducible scientific-computing and coding-agent evals, build automated pytest verifiers, inspect model failure patterns and validate evaluation quality.</p>
           </div>
           <aside class="about-aside">
             <h3>IN PRACTICE</h3>
@@ -215,7 +215,7 @@
             <div class="experience-main">
               <h3>Turing</h3>
               <div class="experience-role">Scientific Computing Expert · Contract</div>
-              <p>Build reproducible Docker environments and programmatic pytest verifiers for scientific-computing evaluations. Focus on statistical correctness, reproducibility and grading frontier LLM outputs against executable criteria.</p>
+              <p>Design scientific-computing evals across statistics, econometrics and ML. Build reproducible Docker environments and pytest verifiers that score scientific correctness, reproducibility and frontier-model outputs against executable criteria.</p>
             </div>
           </article>
           <article class="experience-row">
@@ -223,7 +223,7 @@
             <div class="experience-main">
               <h3>Handshake AI</h3>
               <div class="experience-role">AI Engineer · Contract</div>
-              <p>Develop coding-agent benchmark environments and automated graders. Build validation checks, analyze execution traces and use mutation testing to assess grader integrity and task requirements.</p>
+              <p>Develop coding-agent evals for realistic engineering workflows in debugging, query optimization and RL infrastructure. Build Docker-based evaluation environments, automated graders and validation harnesses; analyze execution traces and use mutation testing to assess eval sensitivity and integrity.</p>
             </div>
           </article>
         </div>
@@ -244,7 +244,7 @@
               <div class="project-title-row"><h3>Toolforge</h3><span class="project-kind">Self-verifying tool-making agent</span></div>
               <div class="project-stack">Python · LangGraph · MCP · Hybrid RAG · Docker · pytest</div>
               <p class="project-description">Built a LangGraph agent that generates, tests, repairs and reuses Python tools. It combines BM25 and dense retrieval with reciprocal rank fusion, differential verification and sandboxed execution. On BIG-Bench Hard, tools generated by a larger model raised an 11B model's accuracy from <strong>40% to 74% across three seeds</strong>.</p>
-              <p class="project-results">75% fewer tokens and 83% lower latency across eight reuse cases in a single 20-task run · 63/65 retrieval decisions · 0/35 successful escapes in the tested red-team corpus.</p>
+              <p class="project-results">75% fewer tokens and 83% lower latency across eight reuse cases in a single 20-eval run · 63/65 retrieval decisions · 0/35 successful escapes in the tested red-team corpus.</p>
               <div class="project-links"><a href="https://github.com/chandrasekharthapa/toolforge" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://github.com/chandrasekharthapa/toolforge/tree/main/evals" target="_blank" rel="noopener noreferrer">Evaluation artifacts ↗</a></div>
               <details>
                 <summary>Technical notes</summary>
@@ -261,14 +261,14 @@
             <div class="project-main">
               <div class="project-title-row"><h3>SkyMind</h3><span class="project-kind">Flight intelligence and booking platform</span></div>
               <div class="project-stack">Python · FastAPI · XGBoost · MCP · PostgreSQL · Next.js</div>
-              <p class="project-description">Developed a full-stack flight intelligence platform using Next.js, FastAPI and PostgreSQL, with MCP-based flight-data integration and a Razorpay-enabled booking flow. Built an XGBoost forecasting pipeline with leakage audits and validation controls, alongside multi-provider LLM orchestration, structured response validation and OpenTelemetry instrumentation.</p>
-              <p class="project-results">Full-stack web application · API and data integrations · Forecasting validation controls.</p>
+              <p class="project-description">Built and deployed a full-stack Indian flight-search and booking product using Next.js, FastAPI and Supabase PostgreSQL, with authentication and Razorpay payment workflows. Integrated a Puppeteer-backed Google Flights MCP service and a tool-calling travel assistant with multi-provider LLM fallback, fare-grounding checks against tool results, structured response validation and OpenTelemetry tracing for latency and token usage.</p>
+              <p class="project-results">157-case golden eval suite across 12 categories · Zero-critical-failure release gate · Fare-grounding checks · OpenTelemetry tracing.</p>
               <div class="project-links"><a href="https://skymind-gray.vercel.app/" target="_blank" rel="noopener noreferrer">Live platform ↗</a><a href="https://github.com/chandrasekharthapa/SkyMind" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
               <details>
                 <summary>Technical notes</summary>
                 <div class="details-copy">
-                  <p>The project brings together a Next.js interface, FastAPI services, PostgreSQL persistence, MCP-based flight-data access and a multi-provider LLM integration.</p>
-                  <p>The XGBoost pipeline includes leakage checks and validation controls. No unverified forecasting accuracy is claimed here.</p>
+                  <p>The project combines a Next.js interface, FastAPI services, Supabase PostgreSQL, Google Flights MCP integration and an LLM-powered travel assistant.</p>
+                  <p>The golden eval suite covers safety, hallucination traps, multi-turn follow-ups and other response-quality cases, with release gates requiring zero critical failures.</p>
                 </div>
               </details>
             </div>
@@ -301,6 +301,10 @@
         <div class="education-row">
           <div class="education-year">2026</div>
           <div class="education-main"><strong>Master of Computer Applications</strong><span>KIIT · Bhubaneswar, India</span></div>
+        </div>
+        <div class="education-row" style="margin-top:18px">
+          <div class="education-year">2023</div>
+          <div class="education-main"><strong>Bachelor of Science in Computer Science</strong><span>Ravenshaw University · Cuttack, India</span></div>
         </div>
       </div>
     </section>
