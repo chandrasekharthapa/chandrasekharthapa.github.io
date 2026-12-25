@@ -818,10 +818,15 @@
         const geometry = new THREE.BoxGeometry(...spec.size);
         const mesh = new THREE.Mesh(geometry, spec.mat);
         const direction = i % 2 === 0 ? -1 : 1;
-        mesh.position.set(spec.dest[0] + direction * (4.5 + i * .12), spec.dest[1] + (i - 2.5) * .8, spec.dest[2] + direction * 2.8);
+        const source = new THREE.Vector3(
+          spec.dest[0] + direction * (4.5 + i * .12),
+          spec.dest[1] + (i - 2.5) * .8,
+          spec.dest[2] + direction * 2.8
+        );
+        mesh.position.copy(source);
         mesh.rotation.set(spec.rot[0] + .25, spec.rot[1] + direction * .45, spec.rot[2] + direction * .35);
         assembly.add(mesh);
-        pieces.push({ mesh, destination: new THREE.Vector3(...spec.dest), rotation: new THREE.Euler(...spec.rot), delay: i * .23 });
+        pieces.push({ mesh, source, destination: new THREE.Vector3(...spec.dest), rotation: new THREE.Euler(...spec.rot), delay: i * .23 });
         const edges = new THREE.LineSegments(
           new THREE.EdgesGeometry(geometry),
           new THREE.LineBasicMaterial({ color: i === 4 ? 0xffa184 : 0x63777e, transparent: true, opacity: .55 })
@@ -861,15 +866,7 @@
         pieces.forEach((piece) => {
           const progress = THREE.MathUtils.clamp((t - piece.delay) / 2.1, 0, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          piece.mesh.position.lerpVectors(
-            new THREE.Vector3(
-              piece.destination.x + (piece.mesh.position.x > piece.destination.x ? 4.5 : -4.5),
-              piece.destination.y + 2,
-              piece.destination.z + 2.8
-            ),
-            piece.destination,
-            eased
-          );
+          piece.mesh.position.lerpVectors(piece.source, piece.destination, eased);
           piece.mesh.rotation.x += (piece.rotation.x - piece.mesh.rotation.x) * .035;
           piece.mesh.rotation.y += (piece.rotation.y - piece.mesh.rotation.y) * .035;
           piece.mesh.rotation.z += (piece.rotation.z - piece.mesh.rotation.z) * .035;
@@ -1000,20 +997,6 @@
     addHeroFlow();
     addToolforgeAssembly();
     addSkyMindTerrain();
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          const state = scenes.find(item => item.host === entry.target);
-          if (!state) return;
-          if (entry.isIntersecting && !document.hidden) state.start();
-          else state.stop();
-        });
-      }, { threshold: .08 });
-      scenes.forEach(state => observer.observe(state.host));
-    } else {
-      scenes.forEach(state => state.start());
-    }
 
     scenes.forEach(state => {
       const clock = new THREE.Clock();
