@@ -300,6 +300,120 @@
     }
     @media (prefers-reduced-motion: reduce) {
     }
+
+    /* Quiet editorial treatment; visuals carry the atmosphere, not slogans or UI panels. */
+    .hero { min-height: min(900px, 100svh); padding: 74px 0 0; background: #080a0b; }
+    .hero::before { opacity: .08; background-size: 96px 96px; }
+    .hero::after { opacity: .055; }
+    .hero-layout { display: flex; align-items: center; min-height: calc(min(900px, 100svh) - 74px); }
+    .hero-copy-block { position: relative; z-index: 4; max-width: 720px; padding: 75px 0 110px; }
+    .hero-scene { position: absolute; inset: 74px 0 0; z-index: 1; overflow: hidden; pointer-events: none; }
+    .hero-scene canvas { display: block; width: 100%; height: 100%; }
+    .hero-scene .scene-vignette { position: absolute; inset: 0; background: linear-gradient(90deg,#080a0b 0%,rgba(8,10,11,.97) 24%,rgba(8,10,11,.72) 46%,rgba(8,10,11,.08) 85%),linear-gradient(0deg,#080a0b 0%,transparent 32%,rgba(8,10,11,.12) 100%); }
+    .eyebrow { margin-bottom: 23px; color: #a2a6a5; font: 10px var(--mono); letter-spacing: .08em; }
+    .eyebrow::before { display: none; }
+    .hero-copy-block h1 { max-width: 780px; font-size: clamp(62px,8vw,112px); letter-spacing: -.075em; font-weight: 500; line-height: .98; }
+    .hero-copy-block h1 span { color: #c5c9c7; }
+    .hero-role { margin-top: 23px; color: #e2e4e0; font: 10px var(--mono); letter-spacing: .08em; }
+    .hero-role span { color: var(--accent); padding: 0 5px; }
+    .hero-copy { max-width: 510px; margin-top: 21px; font-size: 13px; line-height: 1.85; color: #aeb4b3; }
+    .hero-actions { gap: 21px; margin-top: 28px; }
+    .button-main { background: transparent; color: #f3f2ed; border: 1px solid rgba(255,255,255,.38); padding: 12px 15px; }
+    .button-main:hover { background: #f3f2ed; color: #090a0b; border-color: #f3f2ed; }
+    .button-quiet { color: #aeb4b3; }
+    .button-quiet:hover { color: white; }
+    .hero-caption, .scene-readout { display: none !important; }
+    .marquee { display: none !important; }
+    .section { padding: 88px 0; }
+    .section-head { grid-template-columns: 130px minmax(0,1fr); gap: 20px; margin-bottom: 36px; }
+    .section-index { font-size: 9px; color: #8b7166; letter-spacing: .06em; }
+    h2 { font-size: clamp(30px,4vw,46px); font-weight: 500; letter-spacing: -.06em; }
+    .section-intro { margin-top: -18px; font-size: 12px; line-height: 1.8; }
+    .section-paper { background: #efeee9; }
+    .about-grid { display: block; padding-left: 150px; }
+    .about-copy { max-width: 760px; font-size: 13px; line-height: 1.9; }
+    .experience-list { margin-left: 150px; }
+    .experience-row { grid-template-columns: 125px minmax(0,1fr); gap: 26px; padding: 23px 0; }
+    .experience-date { color: #969b98; }
+    .experience-main h3 { font-size: 18px; }
+    .experience-role { color: #a86e5c; }
+    .experience-main p { max-width: 690px; }
+    .section-work { padding-top: 96px; padding-bottom: 100px; }
+    .case-studies { gap: 90px; }
+    .case-visual { height: clamp(370px, 51vw, 650px); min-height: 370px; max-height: 650px; background: #101416; }
+    .case-visual::before { background: linear-gradient(0deg,rgba(6,8,9,.3),transparent 45%); }
+    .case-visual::after { opacity: .07; }
+    .case-visual canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+    .case-visual .scene-fallback { display: none; }
+    .case-visual.webgl-ready { background: #101416; }
+    .case-body { grid-template-columns: minmax(190px,.6fr) minmax(0,1.4fr); gap: clamp(35px,7vw,95px); padding-top: 25px; }
+    .case-lead .case-kicker { color: #9c7668; font-size: 9px; letter-spacing: .06em; }
+    .case-lead h4 { margin-top: 8px; font-size: clamp(30px,3vw,43px); font-weight: 500; }
+    .case-lead .case-stack { margin-top: 14px; color: #858b89; font-size: 8px; }
+    .case-detail p { font-size: 12px; line-height: 1.9; color: #b4b9b7; }
+    .case-detail p strong { color: #f1f0eb; }
+    .case-metrics { gap: 34px; margin-top: 20px; padding-top: 16px; }
+    .case-metric strong { font-size: 23px; font-weight: 500; }
+    .case-metric span { color: #89918f; font-size: 7px; }
+    .case-note { margin-top: 12px !important; color: #8d9693 !important; font-size: 10px !important; }
+    .case-links { margin-top: 20px; }
+    .case-links a { color: #e4e5df; border-color: #58615f; }
+    .case-links a:hover { color: #e6a58f; border-color: #e6a58f; }
+    .case-detail summary { color: #929b98; }
+    .case-detail .details-copy { color: #9da5a2; }
+    .section-dark { background: #101315; }
+    .skills-layout { grid-template-columns: 150px 1fr; }
+    .skills-aside { color: #6f797a; }
+    .skill-line { grid-template-columns: 170px 1fr; }
+    .skill-name { color: #bd8b78; }
+    .skill-items { font-size: 11px; color: #c0c5c2; }
+    .education-list { margin-left: 150px; }
+    .education-year { color: #a86e5c; }
+    .contact { background: #efeee9; color: #171a1b; padding: 75px 0 45px; }
+    .contact::before { display: none; }
+    .contact-kicker { color: #887c73; }
+    .contact h2 { color: #171a1b; font-size: clamp(36px,5vw,58px); font-weight: 500; letter-spacing: -.065em; }
+    .contact-bottom { margin-top: 25px; padding-top: 19px; border-top: 1px solid #cfcdc6; }
+    .contact-bottom p { color: #606763; }
+    .contact-links a { color: #252a2b; border-color: #aeb2ad; }
+    .contact-links a:hover { background: #171a1b; color: #efeee9; }
+    footer { background: #080a0b; }
+    @media (max-width: 700px) {
+      .hero { min-height: 780px; min-height: max(760px,100svh); }
+      .hero-layout { min-height: calc(max(760px,100svh) - 66px); align-items: center; }
+      .hero-copy-block { padding: 85px 0 105px; max-width: 100%; }
+      .hero-copy-block h1 { font-size: clamp(55px,13vw,82px); }
+      .hero-role { font-size: 8px; line-height: 1.8; }
+      .hero-scene { inset: 66px 0 0; }
+      .hero-scene .scene-vignette { background: linear-gradient(90deg,rgba(8,10,11,.96),rgba(8,10,11,.68)),linear-gradient(0deg,#080a0b,transparent 40%); }
+      .section { padding: 62px 0; }
+      .section-head { grid-template-columns: 1fr; gap: 8px; }
+      .section-intro { grid-column: 1; margin: 0; }
+      .about-grid, .experience-list, .education-list { margin-left: 0; padding-left: 0; }
+      .case-visual { height: 72vw; min-height: 300px; max-height: 430px; }
+      .case-body { grid-template-columns: 1fr; gap: 14px; padding-top: 20px; }
+      .case-metrics { gap: 23px; }
+      .skills-layout { grid-template-columns: 1fr; gap: 12px; }
+      .skill-line { grid-template-columns: 1fr; gap: 6px; }
+      .contact-bottom { align-items: flex-start; flex-direction: column; }
+    }
+
+    .hero-scene, .case-visual { background-color: #0c1113; }
+    .hero-scene::before, .case-visual::before {
+      content: ""; position: absolute; inset: -15%; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 68% 47%, rgba(192,207,204,.15), transparent 16%),
+        radial-gradient(ellipse at 68% 47%, rgba(112,143,153,.12), transparent 34%),
+        conic-gradient(from 30deg at 68% 48%, transparent 0deg, rgba(255,124,92,.09) 40deg, transparent 100deg, rgba(143,181,193,.11) 160deg, transparent 220deg);
+      filter: blur(18px);
+      animation: ambientDrift 24s ease-in-out infinite alternate;
+    }
+    .case-visual::before { background:
+      radial-gradient(ellipse at 50% 50%, rgba(170,190,194,.14), transparent 23%),
+      conic-gradient(from 20deg at 50% 50%, transparent, rgba(255,124,92,.08), transparent 35%, rgba(143,181,193,.1), transparent 75%);
+    }
+    @keyframes ambientDrift { from { transform: translate3d(-1.5%,0,0) rotate(-3deg) scale(.98); } to { transform: translate3d(1.5%,1%,0) rotate(3deg) scale(1.04); } }
+    .hero-scene.webgl-ready::before, .case-visual.webgl-ready::before { opacity: 0; }
   </style>
 </head>
 <body>
@@ -318,54 +432,36 @@
   <main id="top">
     <section class="hero">
       <div class="wrap hero-layout">
-        <div data-reveal>
-          <div class="eyebrow">AI ENGINEER / BHUBANESWAR, INDIA</div>
-          <h1>I build AI<br>that works <span class="accent">beyond</span><br>the <span class="outline">demo.</span></h1>
-          <p class="hero-copy">I'm Chandra Sekhar Thapa. I build Python backend systems and applied AI products — from tool-using agents and retrieval pipelines to LLM evaluation and production-minded testing. I care about what happens after the first successful run: reliability, observability and measurable results.</p>
+        <div class="hero-copy-block">
+          <div class="eyebrow">BHUBANESWAR, INDIA</div>
+          <h1>Chandra Sekhar<br><span>Thapa</span></h1>
+          <div class="hero-role">AI ENGINEER <span>·</span> PYTHON / APPLIED AI / EVALUATION</div>
+          <p class="hero-copy">I work on agent systems, LLM applications, Python backends and model evaluation. My current engineering work focuses on scientific-computing and coding-agent benchmarks, alongside building independent AI products.</p>
           <div class="hero-actions">
-            <a class="button-main" href="#work">EXPLORE THE WORK <span>↘</span></a>
-            <a class="button-quiet" href="mailto:chandra43sekhar1@gmail.com">GET IN TOUCH ↗</a>
-            <a class="button-quiet" href="https://www.linkedin.com/in/chandrasekharthapa/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+            <a class="button-main" href="#work">SELECTED WORK <span>↘</span></a>
+            <a class="button-quiet" href="https://drive.google.com/file/d/1nbgTKcJ1lUg-ZMjo1P-weE-OZcdfic92/view?usp=drive_link" target="_blank" rel="noopener noreferrer">RESUME ↗</a>
+            <a class="button-quiet" href="mailto:chandra43sekhar1@gmail.com">EMAIL ↗</a>
           </div>
         </div>
-
         <div class="hero-scene" aria-hidden="true">
           <canvas id="hero-canvas"></canvas>
           <div class="scene-vignette"></div>
-          <div class="scene-readout"><span>FIELD STUDY / 001</span><span>ABSTRACT COMPUTATION</span><span class="scene-live"><i></i> LIVE RENDER</span></div>
         </div>
       </div>
-      <div class="wrap hero-caption"><span>PYTHON · FASTAPI · LANGGRAPH · MCP · LLM EVALUATION</span><span>BUILD / TEST / OBSERVE / IMPROVE</span></div>
     </section>
-
-    <div class="marquee" aria-hidden="true"><div class="marquee-track">
-      <span>AGENT SYSTEMS <i></i> RETRIEVAL <i></i> PYTHON ENGINEERING <i></i> EVALUATION <i></i> TOOL ORCHESTRATION <i></i> APPLIED AI <i></i></span>
-      <span>AGENT SYSTEMS <i></i> RETRIEVAL <i></i> PYTHON ENGINEERING <i></i> EVALUATION <i></i> TOOL ORCHESTRATION <i></i> APPLIED AI <i></i></span>
-    </div></div>
 
     <section class="section section-paper" id="about">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div class="section-index">01 / ABOUT</div>
-          <h2>Not just making it work.<br>Making it hold up.</h2>
-          <p class="section-intro">I like the practical side of engineering: clear interfaces, dependable behavior and systems that are understandable when something goes wrong.</p>
+        <div class="section-head">
+          <div class="section-index">ABOUT</div>
+          <h2>A little about me</h2>
+          <p class="section-intro">I’m interested in building useful software and understanding how it behaves outside the happy path.</p>
         </div>
         <div class="about-grid">
-          <div class="about-copy" data-reveal>
-            <p>My work spans agent development, hybrid retrieval, tool orchestration, AI evals and Python backend engineering. I am particularly interested in how software behaves beyond the happy path: whether it can be tested, observed and improved when it fails.</p>
-            <p>I completed my <strong>Master of Computer Applications at KIIT in 2026</strong>, following a bachelor's degree in Computer Science. Through contract engagements with <strong>Turing</strong> and <strong>Handshake AI</strong>, I design reproducible scientific-computing and coding-agent evals, build automated pytest verifiers, inspect model failure patterns and validate evaluation quality.</p>
+          <div class="about-copy">
+            <p>My work spans agent development, hybrid retrieval, tool orchestration, AI evaluation and Python backend engineering. I enjoy connecting models to tools and data, then building the tests and observability needed to understand their behaviour.</p>
+            <p>I completed my <strong>Master of Computer Applications at KIIT in 2026</strong>, following a bachelor’s degree in Computer Science. Through contract engagements with <strong>Turing</strong> and <strong>Handshake AI</strong>, I work on reproducible scientific-computing and coding-agent evaluations.</p>
           </div>
-          <aside class="about-note" data-reveal>
-            <div class="note-label">ENGINEERING PRINCIPLE / 001</div>
-            <p>A useful AI system needs more than a convincing answer. It needs grounded tools, observable execution, repeatable tests and clear failure boundaries.</p>
-            <div class="note-bottom"><span>MY APPROACH</span><span>SPEC → BUILD → VERIFY</span></div>
-          </aside>
-        </div>
-        <div class="proof-strip" data-reveal>
-          <div class="proof-item"><strong>40 → 74%</strong><span>Toolforge accuracy / 3 seeds</span></div>
-          <div class="proof-item"><strong>157</strong><span>SkyMind golden eval cases</span></div>
-          <div class="proof-item"><strong>63 / 65</strong><span>Tool reuse decisions</span></div>
-          <div class="proof-item"><strong>0 / 35</strong><span>Tested sandbox escapes</span></div>
         </div>
       </div>
     </section>
@@ -373,9 +469,9 @@
     <section class="section section-dark" id="experience">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <div class="section-index">02 / EXPERIENCE</div>
-          <h2>Evaluation is<br>engineering, too.</h2>
-          <p class="section-intro">Contract engineering work focused on scientific-computing and coding-agent evaluation.</p>
+          <div class="section-index">EXPERIENCE</div>
+          <h2>Experience</h2>
+          <p class="section-intro">Recent contract work in AI evaluation and benchmark engineering.</p>
         </div>
         <div class="experience-list">
           <article class="experience-row" data-reveal>
@@ -400,60 +496,49 @@
 
     <section class="section section-work" id="work">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div class="section-index">03 / SELECTED WORK</div>
-          <h2>Built to be used.<br>Measured to be trusted.</h2>
-          <a class="section-intro" href="https://github.com/chandrasekharthapa" target="_blank" rel="noopener noreferrer" style="display:inline-block;width:max-content;text-decoration:none;border-bottom:1px solid #9b9d98;padding-bottom:4px;color:#42494a;font:8px var(--mono)">VIEW ALL SOURCE CODE ↗</a>
+        <div class="section-head">
+          <div class="section-index">SELECTED WORK</div>
+          <h2>Projects</h2>
+          <p class="section-intro">A selection of systems I’ve built and the engineering behind them.</p>
         </div>
 
         <div class="case-studies">
-          <article class="case-study" data-reveal>
+          <article class="case-study">
             <div class="case-visual" id="toolforge-visual">
-              <div class="scene-fallback">TF—01</div>
-              <canvas id="toolforge-scene" aria-label="Abstract cinematic 3D motion representing Toolforge's tool-generation and verification system"></canvas>
-              <div class="visual-index">01 / TOOLFORGE — SYSTEMS IN MOTION</div>
-              <div class="visual-meta">AGENT SYSTEMS / 2026</div>
-              <div class="visual-copy"><span>SELF-VERIFYING TOOL-MAKING AGENT</span><h3>Toolforge</h3><p>From generated code to verified, reusable tools.</p></div>
-              <div class="visual-coordinate">GENERATE · VERIFY · REUSE</div>
+              <canvas id="toolforge-scene" aria-label="Abstract 3D metallic structure with slow moving orbital geometry"></canvas>
             </div>
             <div class="case-body">
               <div class="case-lead">
                 <div class="case-kicker">01 / AGENT SYSTEMS</div>
-                <h4>Tools that prove themselves.</h4>
+                <h4>Toolforge</h4>
                 <div class="case-stack">PYTHON · LANGGRAPH · MCP · HYBRID RETRIEVAL · DOCKER · PYTEST</div>
               </div>
               <div class="case-detail">
-                <p>Built a LangGraph agent that generates, tests, repairs and reuses Python tools. It combines BM25 and dense retrieval with reciprocal rank fusion, differential verification and sandboxed execution. On BIG-Bench Hard, tools generated by a larger model raised an 11B model's accuracy from <strong>40% to 74% across three seeds</strong>.</p>
+                <p>A LangGraph agent that generates, tests, repairs and reuses Python tools. It combines BM25 and dense retrieval with reciprocal rank fusion, differential verification and sandboxed execution. On BIG-Bench Hard, tools generated by a larger model raised an 11B model’s accuracy from <strong>40% to 74% across three seeds</strong>.</p>
                 <div class="case-metrics">
                   <div class="case-metric"><strong>+34pp</strong><span>Accuracy gain / 3 seeds</span></div>
                   <div class="case-metric"><strong>−75%</strong><span>Token use / 8 reuse cases</span></div>
                   <div class="case-metric"><strong>−83%</strong><span>Latency / 8 reuse cases</span></div>
-                  <div class="case-metric"><strong>63 / 65</strong><span>Correct reuse decisions</span></div>
-                  <div class="case-metric"><strong>0 / 35</strong><span>Tested sandbox escapes</span></div>
                 </div>
+                <p class="case-note">Also measured 63/65 correct reuse decisions and 0/35 successful escapes across the tested red-team payloads.</p>
                 <div class="case-links"><a href="https://github.com/chandrasekharthapa/toolforge" target="_blank" rel="noopener noreferrer">SOURCE CODE ↗</a><a href="https://github.com/chandrasekharthapa/toolforge/tree/main/evals" target="_blank" rel="noopener noreferrer">EVALUATION ARTIFACTS ↗</a></div>
                 <details><summary>TECHNICAL NOTES</summary><div class="details-copy"><p>The workflow plans tool creation, retrieves prior verified tools, generates Python implementations, executes tests and differential checks, and stores validated tools for later reuse.</p><p>The token and latency reductions apply to eight tool-reuse cases in a single 20-eval run. The 63/65 result is from a labelled retrieval-decision set. The 0/35 result applies only to the 35 tested red-team payloads.</p></div></details>
               </div>
             </div>
           </article>
 
-          <article class="case-study" data-reveal>
+          <article class="case-study">
             <div class="case-visual" id="skymind-visual">
-              <div class="scene-fallback">SK—02</div>
-              <canvas id="skymind-scene" aria-label="Abstract cinematic 3D globe and orbital flight paths representing SkyMind"></canvas>
-              <div class="visual-index">02 / SKYMIND — FLIGHT INTELLIGENCE</div>
-              <div class="visual-meta">APPLIED AI / FULL STACK</div>
-              <div class="visual-copy"><span>FLIGHT INTELLIGENCE & BOOKING</span><h3>SkyMind</h3><p>Connecting live flight data, grounded AI and useful decisions.</p></div>
-              <div class="visual-coordinate">SEARCH · GROUND · VALIDATE</div>
+              <canvas id="skymind-scene" aria-label="Abstract 3D globe with softly illuminated flight paths"></canvas>
             </div>
             <div class="case-body">
               <div class="case-lead">
                 <div class="case-kicker">02 / APPLIED AI</div>
-                <h4>A travel product built around grounded answers.</h4>
+                <h4>SkyMind</h4>
                 <div class="case-stack">PYTHON · FASTAPI · XGBOOST · MCP · POSTGRESQL · NEXT.JS</div>
               </div>
               <div class="case-detail">
-                <p>Built and deployed a full-stack Indian flight-search and booking product using Next.js, FastAPI and Supabase PostgreSQL, with authentication and Razorpay payment workflows. Integrated a Puppeteer-backed Google Flights MCP service and a tool-calling travel assistant with multi-provider LLM fallback, fare-grounding checks against tool results, structured response validation and OpenTelemetry tracing for latency and token usage.</p>
+                <p>A full-stack Indian flight-search and booking product built with Next.js, FastAPI and Supabase PostgreSQL, including authentication and Razorpay payment workflows. Integrated a Puppeteer-backed Google Flights MCP service and a tool-calling travel assistant with multi-provider LLM fallback, fare-grounding checks, structured response validation and OpenTelemetry tracing.</p>
                 <div class="case-metrics">
                   <div class="case-metric"><strong>157</strong><span>Golden eval cases</span></div>
                   <div class="case-metric"><strong>12</strong><span>Evaluation categories</span></div>
@@ -471,9 +556,9 @@
     <section class="section section-dark" id="skills">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <div class="section-index">04 / TOOLKIT</div>
-          <h2>Tools are choices.<br>Fundamentals matter.</h2>
-          <p class="section-intro">A working list drawn from the projects and engineering work above.</p>
+          <div class="section-index">SKILLS</div>
+          <h2>Skills</h2>
+          <p class="section-intro">Technologies used across my projects and contract work.</p>
         </div>
         <div class="skills-layout">
           <div class="skills-aside" data-reveal>CORE STACK /<br>LANGUAGES, SYSTEMS,<br>MODELS & DELIVERY</div>
@@ -491,8 +576,8 @@
     <section class="section section-paper" id="education">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <div class="section-index">05 / EDUCATION</div>
-          <h2>Grounded in computer science.</h2>
+          <div class="section-index">EDUCATION</div>
+          <h2>Education</h2>
         </div>
         <div class="education-list" data-reveal>
           <div class="education-row"><div class="education-year">2026</div><div class="education-main"><strong>Master of Computer Applications</strong><span>KIIT · Bhubaneswar, India</span></div></div>
@@ -503,10 +588,10 @@
 
     <section class="contact" id="contact">
       <div class="wrap contact-inner">
-        <div class="contact-kicker">06 / CONTACT — HAVE A GOOD PROBLEM?</div>
-        <h2>Let's make<br>something that<br><span style="font-style:italic">actually works.</span></h2>
+        <div class="contact-kicker">CONTACT</div>
+        <h2>Get in touch.</h2>
         <div class="contact-bottom">
-          <p>For engineering conversations, project questions or opportunities to build useful software. The best way to reach me is by email.</p>
+          <p>For engineering roles, collaboration or questions about my work, reach me by email.</p>
           <div class="contact-links">
             <a href="mailto:chandra43sekhar1@gmail.com">EMAIL ↗</a>
             <a href="https://www.linkedin.com/in/chandrasekharthapa/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
@@ -515,7 +600,6 @@
         </div>
       </div>
     </section>
-  </main>
 
   <footer><div class="wrap"><span>© 2026 CHANDRA SEKHAR THAPA</span><span>INDEPENDENTLY BUILT · BHUBANESWAR, INDIA</span></div></footer>
 
@@ -559,486 +643,213 @@
     updateProgress();
   </script>
 
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
   <script type="module">
     import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-    import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
 
-    (() => {
-      const canvas = document.getElementById("hero-canvas");
-      const host = document.querySelector(".hero-scene");
-      if (!canvas || !host || !window.WebGLRenderingContext) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const scenes = [];
 
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let renderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-      } catch (error) {
-        console.warn("WebGL unavailable; keeping the static hero fallback.", error);
-        return;
-      }
-
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.7));
-      renderer.setSize(host.clientWidth, host.clientHeight, false);
-      host.classList.add("webgl-ready");
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(37, host.clientWidth / host.clientHeight, 0.1, 80);
-      camera.position.set(0, 0, 9.2);
-
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      scene.environment = environment;
-
-      scene.add(new THREE.AmbientLight(0xaebbc2, 0.55));
-      const key = new THREE.DirectionalLight(0xffeee3, 3.6);
-      key.position.set(-3.5, 4.5, 5);
-      scene.add(key);
-      const rim = new THREE.PointLight(0xff6847, 85, 18, 2);
-      rim.position.set(3.5, 1.4, 2.5);
-      scene.add(rim);
-      const cool = new THREE.PointLight(0x8fb8ff, 55, 16, 2);
-      cool.position.set(-2.8, -2.8, 1);
-      scene.add(cool);
-      const back = new THREE.DirectionalLight(0xffffff, 2.2);
-      back.position.set(1, -3, -4);
-      scene.add(back);
-
-      const sculpture = new THREE.Group();
-      scene.add(sculpture);
-      const width = host.clientWidth;
-      const isMobile = width < 700;
-      sculpture.position.set(isMobile ? 0.15 : 1.55, isMobile ? -0.3 : 0, 0);
-      sculpture.scale.setScalar(isMobile ? 0.76 : 1.04);
-
-      const coreMaterial = new THREE.MeshPhysicalMaterial({
-        color: 0x9daeb0, metalness: 0.94, roughness: 0.19,
-        clearcoat: 1, clearcoatRoughness: 0.12, envMapIntensity: 1.7
-      });
-      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 3), coreMaterial);
-      sculpture.add(core);
-
-      const innerWire = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.075, 2)),
-        new THREE.LineBasicMaterial({ color: 0xff8b6e, transparent: true, opacity: 0.68 })
-      );
-      sculpture.add(innerWire);
-
-      const ringMat = new THREE.MeshPhysicalMaterial({
-        color: 0xc7ceca, metalness: 0.98, roughness: 0.16,
-        clearcoat: 0.9, envMapIntensity: 1.6
-      });
-      const accentMat = new THREE.MeshStandardMaterial({
-        color: 0xff6847, metalness: 0.72, roughness: 0.25,
-        emissive: 0x571b10, emissiveIntensity: 0.6
-      });
-      const loops = [];
-      const ringSpecs = [
-        { radius: 1.72, tube: 0.026, rx: 1.08, ry: 0.32, rz: 0.18 },
-        { radius: 2.05, tube: 0.014, rx: 0.28, ry: 1.12, rz: 0.78 },
-        { radius: 1.48, tube: 0.018, rx: 0.82, ry: 1.02, rz: -0.48 }
-      ];
-      ringSpecs.forEach((spec, index) => {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(spec.radius, spec.tube, 12, 260), index === 1 ? accentMat : ringMat);
-        ring.rotation.set(spec.rx, spec.ry, spec.rz);
-        sculpture.add(ring);
-        loops.push({ mesh: ring, speed: (index % 2 ? -1 : 1) * (0.045 + index * 0.018) });
-      });
-
-      const knot = new THREE.Mesh(
-        new THREE.TorusKnotGeometry(1.32, 0.019, 320, 10, 2, 5),
-        new THREE.MeshPhysicalMaterial({ color: 0xe4e0d7, metalness: 0.96, roughness: 0.2, clearcoat: 1, envMapIntensity: 1.7 })
-      );
-      knot.rotation.set(0.7, 0.24, -0.2);
-      sculpture.add(knot);
-
-      const paths = [];
-      const travellers = [];
-      for (let i = 0; i < 3; i++) {
-        const pts = [];
-        const phase = i * Math.PI * 0.66;
-        for (let j = 0; j <= 120; j++) {
-          const t = (j / 120) * Math.PI * 2;
-          const radius = 2.35 + 0.17 * Math.sin(3 * t + phase);
-          pts.push(new THREE.Vector3(
-            Math.cos(t + phase) * radius,
-            Math.sin(t * 1.5 + phase) * 0.72,
-            Math.sin(t + phase) * radius * 0.55
-          ));
-        }
-        const curve = new THREE.CatmullRomCurve3(pts);
-        const tube = new THREE.Mesh(
-          new THREE.TubeGeometry(curve, 240, i === 0 ? 0.008 : 0.005, 5, false),
-          new THREE.MeshBasicMaterial({ color: i === 0 ? 0xff8a6b : 0x9bbbd2, transparent: true, opacity: i === 0 ? 0.66 : 0.3 })
-        );
-        sculpture.add(tube);
-        paths.push(curve);
-        const node = new THREE.Mesh(
-          new THREE.SphereGeometry(i === 0 ? 0.045 : 0.028, 16, 16),
-          new THREE.MeshBasicMaterial({ color: i === 0 ? 0xff6847 : 0xc5f36c })
-        );
-        sculpture.add(node);
-        travellers.push({ mesh: node, curve, offset: i * 0.33, speed: 0.055 + i * 0.012 });
-      }
-
-      const particleCount = isMobile ? 420 : 1150;
-      const particlePositions = new Float32Array(particleCount * 3);
-      const particleColors = new Float32Array(particleCount * 3);
-      const cA = new THREE.Color(0x83939a);
-      const cB = new THREE.Color(0xff8062);
-      for (let i = 0; i < particleCount; i++) {
-        const radius = 2.7 + Math.random() * 2.15;
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        particlePositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-        particlePositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-        particlePositions[i * 3 + 2] = radius * Math.cos(phi);
-        const color = Math.random() > 0.91 ? cB : cA;
-        particleColors[i * 3] = color.r;
-        particleColors[i * 3 + 1] = color.g;
-        particleColors[i * 3 + 2] = color.b;
-      }
-      const particleGeometry = new THREE.BufferGeometry();
-      particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
-      particleGeometry.setAttribute("color", new THREE.BufferAttribute(particleColors, 3));
-      const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({
-        size: isMobile ? 0.018 : 0.023, vertexColors: true, transparent: true, opacity: 0.78,
-        depthWrite: false, sizeAttenuation: true
-      }));
-      sculpture.add(particles);
-
-      const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-      const onPointer = (event) => {
-        pointer.tx = (event.clientX / window.innerWidth - 0.5) * 0.42;
-        pointer.ty = (event.clientY / window.innerHeight - 0.5) * 0.24;
-      };
-      window.addEventListener("pointermove", onPointer, { passive: true });
-
-      let frame = 0;
-      let raf = 0;
-      let visible = true;
-      let elapsed = 0;
-      const clock = new THREE.Clock();
-      const render = () => {
-        if (!visible) return;
-        const dt = Math.min(clock.getDelta(), 0.04);
-        elapsed += dt;
-        pointer.x += (pointer.tx - pointer.x) * 0.035;
-        pointer.y += (pointer.ty - pointer.y) * 0.035;
-        const scrollFactor = Math.min(window.scrollY / Math.max(host.clientHeight, 1), 1);
-        sculpture.rotation.y = elapsed * 0.075 + pointer.x + scrollFactor * 0.42;
-        sculpture.rotation.x = Math.sin(elapsed * 0.18) * 0.075 + pointer.y + scrollFactor * 0.12;
-        sculpture.rotation.z = Math.sin(elapsed * 0.12) * 0.045;
-        knot.rotation.x += dt * 0.035;
-        knot.rotation.z -= dt * 0.027;
-        loops.forEach(({ mesh, speed }, index) => {
-          mesh.rotation.y += dt * speed;
-          mesh.rotation.x += dt * speed * (index % 2 ? -0.32 : 0.2);
-        });
-        travellers.forEach((item) => {
-          const t = (elapsed * item.speed + item.offset) % 1;
-          item.mesh.position.copy(item.curve.getPointAt(t));
-          const pulse = 0.75 + Math.sin(elapsed * 2.4 + item.offset * 10) * 0.25;
-          item.mesh.scale.setScalar(pulse);
-        });
-        particles.rotation.y = -elapsed * 0.012;
-        particles.rotation.x = Math.sin(elapsed * 0.09) * 0.07;
-        const targetX = pointer.x * 0.45;
-        const targetY = pointer.y * 0.35;
-        camera.position.x += (targetX - camera.position.x) * 0.018;
-        camera.position.y += (targetY - camera.position.y) * 0.018;
-        camera.lookAt(0, 0, 0);
-        renderer.render(scene, camera);
-        raf = requestAnimationFrame(render);
-      };
-
-      const resize = () => {
-        const w = host.clientWidth;
-        const h = host.clientHeight;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h, false);
-        const mobile = w < 700;
-        sculpture.position.x = mobile ? 0.15 : 1.55;
-        sculpture.position.y = mobile ? -0.3 : 0;
-        sculpture.scale.setScalar(mobile ? 0.76 : 1.04);
-      };
-      const resizeObserver = new ResizeObserver(resize);
-      resizeObserver.observe(host);
-      document.addEventListener("visibilitychange", () => {
-        visible = !document.hidden;
-        if (visible && !reduceMotion) {
-          clock.getDelta();
-          cancelAnimationFrame(raf);
-          raf = requestAnimationFrame(render);
-        } else {
-          cancelAnimationFrame(raf);
-        }
-      });
-
-      if (reduceMotion) {
-        renderer.render(scene, camera);
-      } else {
-        raf = requestAnimationFrame(render);
-      }
-      window.addEventListener("pagehide", () => {
-        cancelAnimationFrame(raf);
-        resizeObserver.disconnect();
-        window.removeEventListener("pointermove", onPointer);
-        renderer.dispose();
-      }, { once: true });
-    })();
-  </script>
-
-
-  <script type="module">
-    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-    import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const instances = [];
-
-    function initCaseScene(canvas, kind) {
-      if (!canvas || !window.WebGLRenderingContext) return;
+    function makeScene(canvas, type) {
+      if (!canvas) return;
       const host = canvas.parentElement;
       let renderer;
       try {
-        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
       } catch (error) {
-        console.warn("Case-study WebGL unavailable; showing CSS fallback.", error);
+        host.classList.add("scene-fallback");
         return;
       }
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.15 : 1.5);
-      renderer.setPixelRatio(pixelRatio);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.15 : 1.6));
       renderer.setSize(host.clientWidth, host.clientHeight, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
+      renderer.toneMappingExposure = 1.2;
+      host.classList.add("webgl-ready");
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(36, host.clientWidth / host.clientHeight, 0.1, 80);
-      camera.position.set(0, 0, kind === "toolforge" ? 8.8 : 9.8);
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      scene.add(new THREE.AmbientLight(0xc7d4d7, 0.52));
-      const key = new THREE.DirectionalLight(0xffe7de, 3.1);
-      key.position.set(-4, 5, 5);
-      scene.add(key);
-      const warm = new THREE.PointLight(0xff6548, kind === "toolforge" ? 75 : 32, 18, 2);
-      warm.position.set(3, 1, 3);
-      scene.add(warm);
-      const cool = new THREE.PointLight(0x8fbcd6, 56, 18, 2);
-      cool.position.set(-3, -2, 2);
-      scene.add(cool);
-      const group = new THREE.Group();
-      scene.add(group);
-      const metal = new THREE.MeshPhysicalMaterial({ color: 0xb9c6c7, metalness: .96, roughness: .19, clearcoat: 1, clearcoatRoughness: .12, envMapIntensity: 1.8 });
-      const darkMetal = new THREE.MeshPhysicalMaterial({ color: 0x334047, metalness: .9, roughness: .24, clearcoat: .8, envMapIntensity: 1.7 });
-      const accent = new THREE.MeshStandardMaterial({ color: 0xff7959, metalness: .76, roughness: .24, emissive: 0x55190e, emissiveIntensity: .7 });
-      const pale = new THREE.MeshStandardMaterial({ color: 0xc5f36c, metalness: .35, roughness: .28, emissive: 0x344915, emissiveIntensity: .6 });
-      const moving = [];
-      const particles = [];
-      const curves = [];
+      const camera = new THREE.PerspectiveCamera(38, host.clientWidth / Math.max(host.clientHeight, 1), .1, 80);
+      camera.position.set(0, 0, type === "hero" ? 8 : 8.7);
 
-      if (kind === "toolforge") {
-        // Sculptural, precision-machined form: concentric metal bodies, floating plates and light traces.
-        const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.18, 3), metal);
-        group.add(core);
-        const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.2, 2)), new THREE.LineBasicMaterial({ color: 0xff9478, transparent: true, opacity: .54 }));
-        group.add(wire);
-        const rings = [
-          [1.75, .025, .84, .34, .18],
-          [2.08, .014, .25, 1.05, .83],
-          [1.48, .017, 1.05, .8, -.45],
-          [2.45, .008, .6, -.32, .66]
-        ];
-        rings.forEach((s, i) => {
-          const obj = new THREE.Mesh(new THREE.TorusGeometry(s[0], s[1], 12, 280), i === 2 ? accent : metal);
-          obj.rotation.set(s[2], s[3], s[4]);
-          group.add(obj);
-          moving.push({ obj, x: .025 * (i + 1), y: (i % 2 ? -.035 : .035) });
-        });
-        const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.32, .02, 360, 10, 2, 5), darkMetal);
-        knot.rotation.set(.3, .7, -.2);
-        group.add(knot);
-        moving.push({ obj: knot, x: .023, y: -.019 });
-        for (let i = 0; i < 7; i++) {
-          const angle = i * Math.PI * 2 / 7;
-          const plate = new THREE.Mesh(new THREE.BoxGeometry(.32, .035, .62), i % 2 ? metal : darkMetal);
-          plate.position.set(Math.cos(angle) * 2.65, Math.sin(angle * 1.7) * .54, Math.sin(angle) * 1.28);
-          plate.rotation.set(angle * .24, angle, angle * .16);
-          group.add(plate);
-          moving.push({ obj: plate, y: (i % 2 ? -.025 : .025), x: .012 });
-          const pin = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 14), i % 3 ? pale : accent);
-          pin.position.copy(plate.position).multiplyScalar(1.05);
-          group.add(pin);
-          moving.push({ obj: pin, pulse: i * .7 });
-        }
-        for (let i = 0; i < 3; i++) {
-          const pts = [];
-          for (let j = 0; j <= 120; j++) {
-            const t = j / 120 * Math.PI * 2;
-            const radius = 2.55 + .18 * Math.sin(t * 3 + i);
-            pts.push(new THREE.Vector3(Math.cos(t + i * 2.1) * radius, Math.sin(t * 1.4 + i) * .82, Math.sin(t + i * 2.1) * radius * .48));
-          }
-          const curve = new THREE.CatmullRomCurve3(pts);
-          const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 240, .007, 5, false), new THREE.MeshBasicMaterial({ color: i === 0 ? 0xff7959 : 0x91aebb, transparent: true, opacity: .4 }));
-          group.add(tube);
-          const traveller = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 12), i === 0 ? accent : pale);
-          group.add(traveller);
-          curves.push({ curve, traveller, speed: .045 + i * .013, offset: i * .31 });
-        }
-        group.scale.setScalar(.94);
-        group.position.set(.7, .05, 0);
-      } else {
-        // Abstract atmospheric globe with latitude meshes and moving orbital paths.
+      scene.add(new THREE.AmbientLight(0xcbd5d8, .62));
+      const key = new THREE.DirectionalLight(0xf4e8df, 3.2);
+      key.position.set(-4, 5, 5); scene.add(key);
+      const warm = new THREE.PointLight(0xff7556, 48, 20, 2);
+      warm.position.set(3, 1, 3); scene.add(warm);
+      const cool = new THREE.PointLight(0x8caebd, 38, 19, 2);
+      cool.position.set(-3, -2, 1); scene.add(cool);
+
+      const world = new THREE.Group();
+      scene.add(world);
+      const steel = new THREE.MeshStandardMaterial({ color: 0xaebdc0, metalness: .92, roughness: .24 });
+      const graphite = new THREE.MeshStandardMaterial({ color: 0x303b40, metalness: .88, roughness: .28 });
+      const ember = new THREE.MeshStandardMaterial({ color: 0xff795b, metalness: .62, roughness: .25, emissive: 0x4b170e, emissiveIntensity: .55 });
+      const ice = new THREE.MeshStandardMaterial({ color: 0x9dc3ce, metalness: .55, roughness: .3, emissive: 0x152c34, emissiveIntensity: .35 });
+      const movers = [];
+      const paths = [];
+
+      if (type === "sky") {
         const globe = new THREE.Group();
-        group.add(globe);
-        const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.67, 96, 72), darkMetal);
+        world.add(globe);
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.72, 96, 72), graphite);
         globe.add(sphere);
-        const wireframe = new THREE.Mesh(new THREE.SphereGeometry(1.685, 48, 32), new THREE.MeshBasicMaterial({ color: 0x7897a5, wireframe: true, transparent: true, opacity: .13 }));
-        globe.add(wireframe);
-        const shell = new THREE.Mesh(new THREE.SphereGeometry(1.72, 64, 48), new THREE.MeshPhysicalMaterial({ color: 0x7b9aa5, metalness: .38, roughness: .32, transparent: true, opacity: .09, transmission: .18, thickness: .6 }));
-        globe.add(shell);
-        const equator = new THREE.Mesh(new THREE.TorusGeometry(1.95, .012, 10, 260), metal);
-        equator.rotation.x = Math.PI / 2.35;
-        globe.add(equator);
-        const longitude = new THREE.Mesh(new THREE.TorusGeometry(1.99, .008, 8, 260), accent);
-        longitude.rotation.set(.5, .9, .35);
-        globe.add(longitude);
-        const orbit = new THREE.Mesh(new THREE.TorusGeometry(2.3, .009, 8, 320), new THREE.MeshBasicMaterial({ color: 0xc0d6de, transparent: true, opacity: .42 }));
-        orbit.rotation.set(1.05, .5, .4);
-        globe.add(orbit);
-        moving.push({ obj: globe, y: .045, x: .012 });
-        moving.push({ obj: equator, y: -.035 });
-        moving.push({ obj: longitude, x: .028, z: -.012 });
-        moving.push({ obj: orbit, y: .02, z: .012 });
-
-        const routeSpecs = [
-          { a: [-1.55, .18, .55], b: [.75, .72, 1.25], color: 0xff7959, speed: .08 },
-          { a: [-.9, -.8, 1.05], b: [1.45, -.35, .62], color: 0xc5f36c, speed: .065 },
-          { a: [-.3, 1.22, .55], b: [1.2, .25, -1.1], color: 0x8fbcd6, speed: .055 }
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(1.735, 48, 32),
+          new THREE.MeshBasicMaterial({ color: 0x8aa7b2, wireframe: true, transparent: true, opacity: .16 })
+        );
+        globe.add(mesh);
+        const meridian = new THREE.Mesh(new THREE.TorusGeometry(1.98, .012, 8, 280), steel);
+        meridian.rotation.set(.8, .3, .4); globe.add(meridian);
+        const equator = new THREE.Mesh(new THREE.TorusGeometry(2.12, .009, 8, 300), ice);
+        equator.rotation.set(1.25, .1, -.5); globe.add(equator);
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(2.55, .006, 6, 340), ember);
+        halo.rotation.set(.4, .9, .8); globe.add(halo);
+        movers.push({ object: globe, y: .028 }, { object: meridian, x: -.018 }, { object: equator, y: .022 }, { object: halo, z: .016 });
+        const routeData = [
+          { start: [-1.4, .25, .8], end: [.85, .85, 1.15], color: 0xff795b },
+          { start: [-.9, -.8, 1.0], end: [1.48, -.28, .72], color: 0x9dc3ce },
+          { start: [-.25, 1.2, .55], end: [1.05, .24, -1.25], color: 0xc3d78a }
         ];
-        routeSpecs.forEach((s, i) => {
-          const start = new THREE.Vector3(...s.a);
-          const end = new THREE.Vector3(...s.b);
-          const mid = start.clone().add(end).multiplyScalar(.5);
-          mid.normalize().multiplyScalar(2.55 + i * .2);
-          const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
-          const path = new THREE.Mesh(new THREE.TubeGeometry(curve, 140, .009, 6, false), new THREE.MeshBasicMaterial({ color: s.color, transparent: true, opacity: .74 }));
-          globe.add(path);
-          const traveller = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 14), new THREE.MeshBasicMaterial({ color: s.color }));
+        routeData.forEach((route, i) => {
+          const a = new THREE.Vector3(...route.start);
+          const b = new THREE.Vector3(...route.end);
+          const mid = a.clone().add(b).multiplyScalar(.5).normalize().multiplyScalar(2.55 + i * .18);
+          const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+          const line = new THREE.Mesh(
+            new THREE.TubeGeometry(curve, 150, .008, 6, false),
+            new THREE.MeshBasicMaterial({ color: route.color, transparent: true, opacity: .75 })
+          );
+          globe.add(line);
+          const traveller = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 12), new THREE.MeshBasicMaterial({ color: route.color }));
           globe.add(traveller);
-          curves.push({ curve, traveller, speed: s.speed, offset: i * .29 });
-          const endpoint = new THREE.Mesh(new THREE.SphereGeometry(.055, 14, 14), i === 1 ? pale : accent);
-          endpoint.position.copy(end);
-          globe.add(endpoint);
+          paths.push({ curve, traveller, speed: .045 + i * .012, phase: i * .29 });
         });
-        group.position.set(.8, 0, 0);
-        group.scale.setScalar(1);
+        world.position.set(window.innerWidth < 700 ? .1 : .75, 0, 0);
+      } else {
+        const central = new THREE.Mesh(new THREE.IcosahedronGeometry(1.12, 3), steel);
+        world.add(central);
+        const wire = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.13, 2)),
+          new THREE.LineBasicMaterial({ color: 0xffa18a, transparent: true, opacity: .42 })
+        );
+        world.add(wire);
+        const ringSpecs = [
+          [1.72, .018, .9, .35, .12],
+          [2.05, .012, .25, 1.02, .8],
+          [1.48, .014, 1.0, .8, -.45],
+          [2.42, .006, .6, -.3, .65]
+        ];
+        ringSpecs.forEach((spec, i) => {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(spec[0], spec[1], 8, 280), i === 2 ? ember : steel);
+          ring.rotation.set(spec[2], spec[3], spec[4]);
+          world.add(ring);
+          movers.push({ object: ring, x: .015 * (i + 1), y: i % 2 ? -.022 : .022 });
+        });
+        const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.34, .017, 320, 8, 2, 5), graphite);
+        knot.rotation.set(.4, .65, -.2);
+        world.add(knot);
+        movers.push({ object: knot, x: .016, y: -.018 });
+        for (let i = 0; i < 7; i++) {
+          const a = i * Math.PI * 2 / 7;
+          const shard = new THREE.Mesh(new THREE.OctahedronGeometry(.12 + (i % 3) * .035, 1), i % 3 ? steel : ember);
+          shard.position.set(Math.cos(a) * 2.55, Math.sin(a * 1.7) * .62, Math.sin(a) * 1.15);
+          shard.rotation.set(a * .5, a, .3);
+          world.add(shard);
+          movers.push({ object: shard, y: (i % 2 ? -.025 : .025), pulse: i });
+        }
+        world.position.set(window.innerWidth < 700 ? .1 : .7, 0, 0);
       }
 
-      const count = window.innerWidth < 700 ? 300 : 700;
-      const positions = new Float32Array(count * 3);
-      for (let i = 0; i < count; i++) {
-        const radius = 3.2 + Math.random() * 2.9;
+      const particleCount = window.innerWidth < 700 ? 260 : 680;
+      const points = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        const radius = 2.8 + Math.random() * 2.8;
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(2 * Math.random() - 1);
-        positions[i * 3] = Math.sin(phi) * Math.cos(theta) * radius;
-        positions[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * radius;
-        positions[i * 3 + 2] = Math.cos(phi) * radius;
+        points[i * 3] = Math.sin(phi) * Math.cos(theta) * radius;
+        points[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * radius;
+        points[i * 3 + 2] = Math.cos(phi) * radius;
       }
-      const particleGeo = new THREE.BufferGeometry();
-      particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      const particleCloud = new THREE.Points(particleGeo, new THREE.PointsMaterial({ color: kind === "toolforge" ? 0x87989a : 0x87a9bb, size: .018, transparent: true, opacity: .6, depthWrite: false }));
-      group.add(particleCloud);
+      const particlesGeometry = new THREE.BufferGeometry();
+      particlesGeometry.setAttribute("position", new THREE.BufferAttribute(points, 3));
+      const particles = new THREE.Points(
+        particlesGeometry,
+        new THREE.PointsMaterial({ color: type === "sky" ? 0x87a9ba : 0xb9a29b, size: .018, transparent: true, opacity: .55, depthWrite: false })
+      );
+      world.add(particles);
 
       const resize = () => {
-        const w = host.clientWidth;
-        const h = host.clientHeight;
+        const w = host.clientWidth, h = host.clientHeight;
         camera.aspect = w / Math.max(h, 1);
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
       };
       const resizeObserver = new ResizeObserver(resize);
       resizeObserver.observe(host);
-      const state = { visible: false, raf: 0, renderer, scene, camera, group, moving, curves, particleCloud, resizeObserver };
+      const state = { host, renderer, scene, camera, world, movers, paths, particles, resizeObserver, running: false, raf: 0 };
       const clock = new THREE.Clock();
-      function tick() {
-        if (!state.visible || document.hidden) return;
+
+      const tick = () => {
+        if (!state.running || document.hidden) return;
         const dt = Math.min(clock.getDelta(), .04);
         const t = clock.elapsedTime;
-        group.rotation.y += dt * (kind === "toolforge" ? .045 : .026);
-        group.rotation.x = Math.sin(t * .16) * .06;
-        moving.forEach(item => {
-          if (item.obj) {
-            item.obj.rotation.x += dt * (item.x || 0);
-            item.obj.rotation.y += dt * (item.y || 0);
-            item.obj.rotation.z += dt * (item.z || 0);
-          }
-          if (item.pulse !== undefined && item.obj) item.obj.scale.setScalar(.85 + Math.sin(t * 2 + item.pulse) * .18);
+        world.rotation.y += dt * (type === "sky" ? .018 : .035);
+        world.rotation.x = Math.sin(t * .15) * .035;
+        movers.forEach(item => {
+          item.object.rotation.x += dt * (item.x || 0);
+          item.object.rotation.y += dt * (item.y || 0);
+          item.object.rotation.z += dt * (item.z || 0);
+          if (item.pulse !== undefined) item.object.scale.setScalar(.88 + Math.sin(t * 1.8 + item.pulse) * .12);
         });
-        curves.forEach(item => {
-          const pct = (t * item.speed + item.offset) % 1;
-          item.traveller.position.copy(item.curve.getPointAt(pct));
+        paths.forEach(item => {
+          item.traveller.position.copy(item.curve.getPointAt((t * item.speed + item.phase) % 1));
         });
-        particleCloud.rotation.y -= dt * .008;
-        camera.position.x += ((window.innerWidth < 700 ? .08 : .22) - camera.position.x) * .01;
+        particles.rotation.y -= dt * .006;
         camera.lookAt(0, 0, 0);
         renderer.render(scene, camera);
         state.raf = requestAnimationFrame(tick);
-      }
+      };
+
       state.start = () => {
-        if (state.visible) return;
-        state.visible = true;
+        if (state.running) return;
+        state.running = true;
         clock.getDelta();
-        if (reduceMotion) renderer.render(scene, camera);
+        if (reducedMotion) renderer.render(scene, camera);
         else state.raf = requestAnimationFrame(tick);
       };
       state.stop = () => {
-        state.visible = false;
+        state.running = false;
         cancelAnimationFrame(state.raf);
       };
-      instances.push(state);
+      scenes.push(state);
       renderer.render(scene, camera);
+      return state;
     }
 
-    document.querySelectorAll("[data-reveal]").forEach(el => {
-      el.addEventListener("transitionend", () => {
-        if (el.classList.contains("is-visible")) {
-          const canvas = el.querySelector("canvas");
-          if (canvas) instances.forEach(instance => { if (instance.canvas === canvas) instance.start(); });
-        }
-      });
-    });
+    const heroScene = makeScene(document.getElementById("hero-canvas"), "hero");
+    const toolforgeScene = makeScene(document.getElementById("toolforge-scene"), "toolforge");
+    const skymindScene = makeScene(document.getElementById("skymind-scene"), "sky");
 
-    initCaseScene(document.getElementById("toolforge-scene"), "toolforge");
-    initCaseScene(document.getElementById("skymind-scene"), "skymind");
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const canvas = entry.target.querySelector("canvas");
-        const instance = instances.find(item => item.canvas === canvas);
-        if (!instance) return;
-        if (entry.isIntersecting && !document.hidden) instance.start();
-        else instance.stop();
-      });
-    }, { threshold: .08 });
-    document.querySelectorAll(".case-visual").forEach(el => observer.observe(el));
-    instances.forEach((instance, index) => {
-      instance.canvas = document.querySelectorAll(".case-visual canvas")[index];
-    });
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const state = scenes.find(item => item.host === entry.target);
+          if (!state) return;
+          if (entry.isIntersecting && !document.hidden) state.start();
+          else state.stop();
+        });
+      }, { threshold: .08 });
+      scenes.forEach(state => observer.observe(state.host));
+    } else {
+      scenes.forEach(state => state.start());
+    }
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) instances.forEach(instance => instance.stop());
+      if (document.hidden) scenes.forEach(state => state.stop());
     });
     window.addEventListener("pagehide", () => {
-      instances.forEach(instance => {
-        instance.stop();
-        instance.resizeObserver.disconnect();
-        instance.renderer.dispose();
+      scenes.forEach(state => {
+        state.stop();
+        state.resizeObserver.disconnect();
+        state.renderer.dispose();
       });
     }, { once: true });
   </script>
